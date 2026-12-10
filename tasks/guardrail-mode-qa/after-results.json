@@ -140,5 +140,28 @@
       "post_call",
       "pre_call"
     ]
+  },
+  {
+    "revision": "795d0a002ba90dcbec4d312f20807e291429b8e5",
+    "event": "cancel",
+    "guardrail": "12722536-f250-4cfd-8939-f97b4a5b6d06",
+    "mode": "pre_call"
+  },
+  {
+    "revision": "795d0a002ba90dcbec4d312f20807e291429b8e5",
+    "event": "save",
+    "guardrail": "12722536-f250-4cfd-8939-f97b4a5b6d06",
+    "status": 200,
+    "body": {
+      "litellm_params": {
+        "mode": "post_call"
+      }
+    }
+  },
+  {
+    "revision": "795d0a002ba90dcbec4d312f20807e291429b8e5",
+    "event": "reload",
+    "guardrail": "12722536-f250-4cfd-8939-f97b4a5b6d06",
+    "mode": "post_call"
   }
 ]
