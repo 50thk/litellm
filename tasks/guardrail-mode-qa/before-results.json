@@ -1,0 +1,67 @@
+[
+  {
+    "event": "editor",
+    "guardrail": "157cbe5f-74c1-467c-a818-4d4f010f6fd6",
+    "hasModeSelector": false
+  },
+  {
+    "event": "workers",
+    "guardrail": "157cbe5f-74c1-467c-a818-4d4f010f6fd6",
+    "mode": "pre_call",
+    "inputStatusByWorkerPID": {
+      "43497": 400,
+      "43498": 400
+    }
+  },
+  {
+    "event": "traffic",
+    "guardrail": "157cbe5f-74c1-467c-a818-4d4f010f6fd6",
+    "mode": "pre_call",
+    "shape": "input",
+    "status": 400,
+    "outputContainsMarker": false,
+    "reason": "Content blocked: keyword 'bonjour' detected"
+  },
+  {
+    "event": "traffic",
+    "guardrail": "157cbe5f-74c1-467c-a818-4d4f010f6fd6",
+    "mode": "pre_call",
+    "shape": "output",
+    "status": 200,
+    "outputContainsMarker": true,
+    "reason": ""
+  },
+  {
+    "event": "traffic",
+    "guardrail": "157cbe5f-74c1-467c-a818-4d4f010f6fd6",
+    "mode": "pre_call",
+    "shape": "clean",
+    "status": 200,
+    "outputContainsMarker": false,
+    "reason": ""
+  },
+  {
+    "event": "rejected",
+    "guardrail": "aa9a13f9-6d83-40c3-91f3-b8f8b3d07ef4",
+    "status": 422
+  },
+  {
+    "event": "rejected-setting",
+    "guardrail": "aa9a13f9-6d83-40c3-91f3-b8f8b3d07ef4",
+    "mode": "pre_call"
+  },
+  {
+    "event": "rejected-traffic",
+    "guardrail": "aa9a13f9-6d83-40c3-91f3-b8f8b3d07ef4",
+    "shape": "email",
+    "status": 400,
+    "reason": "Blocked entity detected: EMAIL_ADDRESS by Guardrail: qa-mode-required-input-7bb78e78. This entity is not allowed to be used in this request."
+  },
+  {
+    "event": "rejected-traffic",
+    "guardrail": "aa9a13f9-6d83-40c3-91f3-b8f8b3d07ef4",
+    "shape": "clean",
+    "status": 200,
+    "reason": ""
+  }
+]

@@ -1,0 +1,144 @@
+[
+  {
+    "event": "workers",
+    "guardrail": "36a9e3e3-09aa-4e0c-9622-f4210c6b2596",
+    "mode": "pre_call",
+    "inputStatusByWorkerPID": {
+      "43497": 400,
+      "43498": 400
+    }
+  },
+  {
+    "event": "traffic",
+    "guardrail": "36a9e3e3-09aa-4e0c-9622-f4210c6b2596",
+    "mode": "pre_call",
+    "shape": "input",
+    "status": 400,
+    "outputContainsMarker": false,
+    "reason": "Content blocked: keyword 'bonjour' detected"
+  },
+  {
+    "event": "traffic",
+    "guardrail": "36a9e3e3-09aa-4e0c-9622-f4210c6b2596",
+    "mode": "pre_call",
+    "shape": "output",
+    "status": 200,
+    "outputContainsMarker": true,
+    "reason": ""
+  },
+  {
+    "event": "traffic",
+    "guardrail": "36a9e3e3-09aa-4e0c-9622-f4210c6b2596",
+    "mode": "pre_call",
+    "shape": "clean",
+    "status": 200,
+    "outputContainsMarker": false,
+    "reason": ""
+  },
+  {
+    "event": "save",
+    "guardrail": "36a9e3e3-09aa-4e0c-9622-f4210c6b2596",
+    "status": 200,
+    "body": {
+      "litellm_params": {
+        "mode": "post_call"
+      }
+    }
+  },
+  {
+    "event": "reload",
+    "guardrail": "36a9e3e3-09aa-4e0c-9622-f4210c6b2596",
+    "mode": "post_call"
+  },
+  {
+    "event": "workers",
+    "guardrail": "36a9e3e3-09aa-4e0c-9622-f4210c6b2596",
+    "mode": "post_call",
+    "inputStatusByWorkerPID": {
+      "43497": 200,
+      "43498": 200
+    }
+  },
+  {
+    "event": "traffic",
+    "guardrail": "36a9e3e3-09aa-4e0c-9622-f4210c6b2596",
+    "mode": "post_call",
+    "shape": "input",
+    "status": 200,
+    "outputContainsMarker": false,
+    "reason": ""
+  },
+  {
+    "event": "traffic",
+    "guardrail": "36a9e3e3-09aa-4e0c-9622-f4210c6b2596",
+    "mode": "post_call",
+    "shape": "output",
+    "status": 400,
+    "outputContainsMarker": false,
+    "reason": "Content blocked: keyword 'bonjour' detected"
+  },
+  {
+    "event": "traffic",
+    "guardrail": "36a9e3e3-09aa-4e0c-9622-f4210c6b2596",
+    "mode": "post_call",
+    "shape": "clean",
+    "status": 200,
+    "outputContainsMarker": false,
+    "reason": ""
+  },
+  {
+    "event": "save",
+    "guardrail": "457d285f-65bc-4c60-9030-a1acc64de93e",
+    "status": 422,
+    "body": {
+      "litellm_params": {
+        "mode": "post_call"
+      }
+    }
+  },
+  {
+    "event": "rejection-message",
+    "guardrail": "457d285f-65bc-4c60-9030-a1acc64de93e",
+    "reason": "Invalid guardrail configuration, update rejected: Guardrail initialization failed: Guardrail qa-mode-required-input-30d7630a: scan_tool_descriptions_as_text is set, but mode has neither pre_call nor a logging_only hook that scans the request, so tool descriptions would never be scanned. Add pre_call to mode or remove scan_tool_descriptions_as_text."
+  },
+  {
+    "event": "rejected-setting",
+    "guardrail": "457d285f-65bc-4c60-9030-a1acc64de93e",
+    "mode": "pre_call"
+  },
+  {
+    "event": "rejected-traffic",
+    "guardrail": "457d285f-65bc-4c60-9030-a1acc64de93e",
+    "shape": "email",
+    "status": 400,
+    "reason": "Blocked entity detected: EMAIL_ADDRESS by Guardrail: qa-mode-required-input-30d7630a. This entity is not allowed to be used in this request."
+  },
+  {
+    "event": "rejected-traffic",
+    "guardrail": "457d285f-65bc-4c60-9030-a1acc64de93e",
+    "shape": "clean",
+    "status": 200,
+    "reason": ""
+  },
+  {
+    "event": "save",
+    "guardrail": "457d285f-65bc-4c60-9030-a1acc64de93e",
+    "status": 200,
+    "body": {
+      "litellm_params": {
+        "mode": [
+          "post_call",
+          "pre_call"
+        ]
+      }
+    }
+  },
+  {
+    "event": "corrected",
+    "guardrail": "457d285f-65bc-4c60-9030-a1acc64de93e",
+    "mode": [
+      "post_call",
+      "pre_call"
+    ]
+  }
+]
