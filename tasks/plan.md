@@ -35,16 +35,16 @@
 
 ## 검증 방법
 
-매퍼 단위 테스트는 실제 변경된 값만 비교한다. 폼 통합 테스트는 실제 선택기를 조작하고 네트워크 경계에서 PATCH를 확인한다. 고정 모드, 태그형, 취소, 조회 실패, `422`를 포함한다. 기존 생성 폼의 선택지와 별도 Custom Code 경로도 회귀를 확인한다. 아래는 구현 후 대시보드 디렉터리 `litellm/ui/litellm-dashboard`에서 실행할 명령이다. `guardrailInfoMapper.test.ts`와 `guardrail_info.integration.test.tsx`는 추가할 테스트다. [대시보드 테스트 규칙](https://github.com/BerriAI/litellm/blob/48d5b6bdcca53a4c0b7016ad797b0bcbcb8bfbd5/litellm/ui/litellm-dashboard/AGENTS.md)
+기존 폼 테스트에서 선택기를 조작하고 저장 함수에 전달되는 PATCH 본문 전체를 확인한다. 같은 테스트에서 고정 모드, 태그형, 취소, 조회 실패, 서버 거부 뒤 재저장을 확인한다. 생성 폼과 Custom Code는 기존 테스트를 실행한다. [대시보드 테스트 규칙](https://github.com/BerriAI/litellm/blob/48d5b6bdcca53a4c0b7016ad797b0bcbcb8bfbd5/litellm/ui/litellm-dashboard/AGENTS.md)
 
 ```powershell
 $guardrailTests = 'src/app/(dashboard)/guardrails/_components'
-npx vitest run "$guardrailTests/guardrailInfoMapper.test.ts" "$guardrailTests/guardrail_info_helpers.test.tsx" "$guardrailTests/guardrail_info.integration.test.tsx" "$guardrailTests/guardrail_info.characterization.test.tsx" "$guardrailTests/guardrail_info.test.tsx" "$guardrailTests/add_guardrail_form.test.tsx"
+npx vitest run "$guardrailTests/guardrail_info.characterization.test.tsx" "$guardrailTests/guardrail_info_helpers.test.tsx" "$guardrailTests/guardrail_info.test.tsx" "$guardrailTests/add_guardrail_form.test.tsx" "$guardrailTests/GuardrailsPanel.test.tsx" "$guardrailTests/custom_code/CustomCodeModal.test.tsx"
 npm run typecheck
 npm run build
 ```
 
-브라우저 검증은 `tests/e2e/ui`에서 `npm run e2e -- tests/guardrails/guardrailsAndPoliciesForms.spec.ts --project=chromium`을 실행한다. 기존 이름 수정 사례 옆에 모드만 수정하는 사례를 추가한다. 구현 전후 같은 구성으로 관리자 화면과 실제 모델 요청을 확인하고 다음 표를 채운다. [기존 Playwright 흐름](https://github.com/BerriAI/litellm/blob/48d5b6bdcca53a4c0b7016ad797b0bcbcb8bfbd5/tests/e2e/ui/tests/guardrails/guardrailsAndPoliciesForms.spec.ts#L109-L142)
+브라우저 검증은 `tests/e2e/ui`에서 `npm run e2e -- tests/guardrails/guardrailsAndPoliciesForms.spec.ts --project=chromium`을 실행한다. 기존 이름 수정 사례에서 이름과 모드를 함께 저장하고, 모드만 바꾸는 흐름은 실제 모델 요청과 함께 확인한다. 구현 전후 같은 구성으로 관리자 화면과 실제 모델 요청을 확인하고 다음 표를 채운다. [기존 Playwright 흐름](https://github.com/BerriAI/litellm/blob/48d5b6bdcca53a4c0b7016ad797b0bcbcb8bfbd5/tests/e2e/ui/tests/guardrails/guardrailsAndPoliciesForms.spec.ts#L109-L142)
 
 | 확인할 동작 | 기대 결과 |
 |---|---|

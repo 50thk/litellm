@@ -1,11 +1,11 @@
 {
-  "guardrail": "qa-mode-filter-28f7476b",
+  "guardrail": "qa-mode-filter-db431bf1",
   "statusByWorkerPID": {
-    "43498": {
+    "7334": {
       "input": 200,
       "output": 400
     },
-    "43497": {
+    "7335": {
       "input": 200,
       "output": 400
     }

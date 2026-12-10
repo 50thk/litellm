@@ -1,6 +1,6 @@
 # Guardrail 실행 모드 검증
 
-비교 기준은 공식 `main`과 구현 브랜치의 공통 커밋 `e6c0bef313589bf2e93fb58561908ea81caef38b`이다. 변경 후에는 `f382db099b90ba74a56ed91396bccc7920f3beea`에서 빌드한 대시보드를 사용했다. 같은 프록시에 두 빌드를 차례로 올리고, 각 실행에서 서버가 반환한 Guardrails 페이지의 SHA-256이 해당 빌드 파일과 같은지 확인했다.
+비교 기준은 공식 `main`과 구현 브랜치의 공통 커밋 `e6c0bef313589bf2e93fb58561908ea81caef38b`이다. 실제 모델 요청과 스크린샷은 제품 커밋 `75ca90f37c115d7b78aa55e19ce9c36895e830cf`에서 기록했다. 변경 전후에 같은 프록시 설정과 실제 모델을 사용했다.
 
 ## 화면과 요청
 
@@ -14,9 +14,13 @@
 | 출력에만 `bonjour` | 200 | 400 |
 | 양쪽 모두 키워드 없음 | 200 | 200 |
 
-두 워커(PID 43497, 43498) 모두 입력에만 키워드가 있는 요청은 200으로 받았고, 출력에만 키워드가 있는 요청은 400으로 차단했다. 두 번째 요청은 각 PID에서 첫 번째 요청과 같은 HTTP 연결로 보냈다. [변경 전 요청 기록](before-results.json) · [변경 후 요청 기록](after-results.json) · [워커별 응답](post-call-workers.json)
+두 워커(PID 7334, 7335) 모두 입력에만 키워드가 있는 요청은 200으로 받았고, 출력에만 키워드가 있는 요청은 400으로 차단했다. 두 번째 요청은 각 PID에서 첫 번째 요청과 같은 HTTP 연결로 보냈다. [변경 전 요청 기록](before-results.json) · [변경 후 요청 기록](after-results.json) · [워커별 응답](post-call-workers.json)
 
 Presidio에서는 `EMAIL_ADDRESS`를 차단하고 `scan_tool_descriptions_as_text`를 켰다. 출력 검사만 선택하면 422가 반환되고 화면에 거부 사유가 한 번 표시됐다. 다시 조회한 값은 입력 검사였고, 이메일이 있는 입력은 400, 정상 입력은 200이었다. 그 상태에서 편집 화면에 입력 검사를 다시 추가하자 두 모드가 같은 ID에 저장됐다. [거부 사유가 표시된 화면](after-rejection.png)
+
+실제 브라우저에서 기존 `Save Changes`로 이름과 모드를 한 번에 저장했다. 같은 ID의 PATCH에 `guardrail_name`과 `litellm_params.mode`가 함께 들어갔고, 새로고침 뒤 두 값이 모두 표시됐다. 모드만 바꾼 요청의 전체 본문은 위에 기록한 값과 같았다.
+
+이전 구현 커밋 `2c0930490bc`와 최종 구현에서 다른 설정도 확인했다. 두 모드가 같은 스트리밍 범위를 사용하도록 바꾸자 이전 커밋은 모드별 객체를 보냈고, 최종 커밋은 기존 공통값 `"streaming"`을 보냈다. 숫자 옵션 `num_retries`가 4인 상태에서 값을 지우자 이전 커밋은 요청을 보내지 않았고, 최종 커밋은 `{"litellm_params":{"num_retries":null}}`을 보내 값을 지웠다.
 
 ## 재현 환경
 
@@ -40,9 +44,9 @@ node mode-proof.cjs after
 저장소의 Chromium 스위트는 전용 데이터베이스에 `tests/e2e/ui/fixtures/seed.sql`을 적용한 뒤 `tests/e2e/ui`에서 실행했다.
 
 ```bash
-npm run e2e -- tests/guardrails/guardrailsAndPoliciesForms.spec.ts --project=chromium --workers=1 --reporter=line
+npm run e2e -- tests/guardrails/guardrailsAndPoliciesForms.spec.ts --project=chromium --workers=1 --retries=0 --reporter=line
 ```
 
 ## 자동 검사
 
-대시보드 Vitest 11개 파일에서 139개 테스트가 통과했다. 대시보드 타입 검사와 프로덕션 빌드도 통과했다. Chromium 폼 스위트는 모드 수정, 이름 수정, Custom Code, 정책 파이프라인 네 사례가 모두 통과했다. 최종 커밋 `2c0930490bc`에서 저장소의 `make check`도 통과했다. 이 커밋은 매퍼 테스트의 입력 객체에 이름을 붙였고 해당 테스트 5개를 다시 실행했다.
+프로덕션 빌드와 Chromium 폼 테스트 3개가 통과했다. 첫 번째 브라우저 테스트에서 이름과 모드를 함께 저장하고, 새로고침 후 두 값을 확인했다. 이후 `dd6404a941456fd63b760660a2b3760ad14e8c29`에서는 취소 버튼의 콜백을 JSX 밖으로 옮겼다. 이 커밋에서 대시보드 테스트 6개 파일의 109개 테스트와 변경 파일의 Prettier 및 ESLint 검사를 통과했다.
